@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Корзина | AMYCOSMETIC</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #f9f9f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    #cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: #fafafa;
+    }
+
+    .cart-item img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-right: 20px;
+    }
+
+    .cart-info {
+      flex: 1;
+    }
+
+    .cart-info h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .cart-info p {
+      margin: 5px 0;
+      color: #555;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-btn {
+      padding: 5px 10px;
+      border: none;
+      background: #ddd;
+      cursor: pointer;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    .qty-btn:hover {
+      background: #bbb;
+    }
+
+    .remove-btn {
+      padding: 6px 12px;
+      background: #ff4d4d;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .remove-btn:hover {
+      background: #e63939;
+    }
+
+    #cart-total {
+      text-align: right;
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+
+    .checkout-btn {
+      display: block;
+      width: 220px;
+      margin: 30px auto 0 auto;
+      padding: 14px 20px;
+      font-size: 18px;
+      background: black;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .checkout-btn:hover {
+      background: #e63946;
+    }
+  </style>
+</head>
+<body>
+
+  <main>
+    <h1>Ваша корзина</h1>
+    <div id="cart-items"></div>
+    <div id="cart-total">Итоговая сумма: 0 ₸</div>
+    <a href="checkout.html" class="checkout-btn">Оформить заказ</a>
+  </main>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const container = document.getElementById('cart-items');
+    const totalDiv = document.getElementById('cart-total');
+
+    function renderCart() {
+      container.innerHTML = '';
+      let total = 0;
+
+      if (cart.length === 0) {
+        container.innerHTML = '<p style="text-align:center;">Корзина пуста</p>';
+        totalDiv.textContent = 'Итоговая сумма: 0 ₸';
+        return;
+      }
+
+      cart.forEach((item, index) => {
+        if (!item.quantity) item.quantity = 1;
+        const priceNumber = parseFloat(item.price.replace(/[^\d]/g, '')) || 0;
+        const itemTotal = priceNumber * item.quantity;
+        total += itemTotal;
+
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `
+          <img src="${item.image}" alt="${item.name}">
+          <div class="cart-info">
+            <h3>${item.name}</h3>
+            <p>Цена: ${item.price}</p>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" data-index="${index}" data-action="minus">-</button>
+            <span>${item.quantity}</span>
+            <button class="qty-btn" data-index="${index}" data-action="plus">+</button>
+          </div>
+          <button class="remove-btn" data-index="${index}">Удалить</button>
+        `;
+        container.appendChild(div);
+      });
+
+      totalDiv.textContent = 'Итоговая сумма: ' + total + ' ₸';
+
+      // обработка кнопок +/-
+      document.querySelectorAll('.qty-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const index = btn.dataset.index;
+          if (btn.dataset.action === 'plus') {
+            cart[index].quantity++;
+          } else if (btn.dataset.action === 'minus' && cart[index].quantity > 1) {
+            cart[index].quantity--;
+          }
+          localStorage.setItem('cart', JSON.stringify(cart));
+          renderCart();
+        });
+      });
+
+      // обработка кнопки удалить
+      document.querySelectorAll('.remove-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const index = btn.dataset.index;
+          cart.splice(index, 1);
+          localStorage.setItem('cart', JSON.stringify(cart));
+          renderCart();
+        });
+      });
+    }
+
+    renderCart();
+  </script>
+
+</body>
+</html>

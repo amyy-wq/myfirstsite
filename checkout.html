@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Оформление заказа | AMYCOSMETIC</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: #f9f9f9;
+  margin: 0;
+  padding: 0;
+}
+main {
+  max-width: 500px;
+  margin: 50px auto;
+  padding: 30px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+}
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+form label {
+  display: block;
+  margin: 15px 0 5px;
+  font-weight: 500;
+}
+form input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+form button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-top: 20px;
+  background: #111;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+form button:hover {
+  background: #e63946;
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Оформление заказа</h1>
+  <form id="checkout-form">
+    <label>Имя</label>
+    <input type="text" name="name" placeholder="Ваше имя" required>
+    
+    <label>Телефон</label>
+    <input type="tel" name="phone" placeholder="+7 (777) 123-45-67" required>
+    
+    <label>Адрес доставки</label>
+    <input type="text" name="address" placeholder="Улица, дом, квартира" required>
+    
+    <button type="submit">Подтвердить заказ</button>
+  </form>
+</main>
+
+<script>
+document.getElementById('checkout-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  alert('Заказ оформлен! Мы свяжемся с вами.');
+  localStorage.removeItem('cart'); // очистка корзины
+  window.location.href = 'index.html';
+});
+</script>
+</body>
+</html>
